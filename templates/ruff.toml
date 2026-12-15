@@ -1,0 +1,17 @@
+# Round 1 bug-catcher rules (MasculineMallard/ci, v1). CI runs ruff 0.17.7:
+#   uvx ruff@0.17.7 check .
+[lint]
+select = [
+  "E4", "E7", "E9", "F",  # ruff defaults: syntax errors, bare except (E722), undefined and unused names
+  "B",                    # bugbear: likely bugs
+  "BLE001",               # broad except that neither logs nor re-raises
+  "S110",                 # try/except/pass
+  "PGH003", "PGH004",     # blanket `# type: ignore` / `# noqa` (name the rule instead)
+  "RUF100",               # unused noqa
+]
+# Async code (discord bots, FastAPI): add "ASYNC" and "RUF006".
+# FastAPI apps: add "FAST" and put "B008" in `ignore` (it misfires on Depends()).
+#
+# Fix a swallowed error by catching the specific exception, logging it, or re-raising.
+# A deliberate broad catch keeps a suppression naming the rules and the reason:
+#   except Exception:  # noqa: BLE001, S110 - best-effort temp cleanup must never stop the CLI
