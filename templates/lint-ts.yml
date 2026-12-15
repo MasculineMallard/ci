@@ -1,5 +1,5 @@
 # Copy to .github/workflows/lint.yml in a TypeScript/JavaScript repo.
-# The repo must define `npm run lint` and `npm run typecheck`.
+# The repo must define `npm run lint` and `npm run typecheck` (see templates/eslint.config.mjs).
 name: lint
 
 on:

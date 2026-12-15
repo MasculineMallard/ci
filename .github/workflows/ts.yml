@@ -31,6 +31,9 @@ jobs:
           node-version: ${{ inputs.node-version }}
           cache: npm
           cache-dependency-path: ${{ inputs.working-directory }}/package-lock.json
-      - run: npm ci --ignore-scripts
+      - id: install
+        run: npm ci --ignore-scripts
       - run: npm run lint
-      - run: npm run typecheck
+      # Typecheck still runs when lint fails, so one run shows every error.
+      - if: ${{ !cancelled() && steps.install.outcome == 'success' }}
+        run: npm run typecheck
